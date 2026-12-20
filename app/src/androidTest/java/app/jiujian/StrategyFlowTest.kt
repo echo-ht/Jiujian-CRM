@@ -20,8 +20,16 @@ import org.junit.Test
 class StrategyFlowTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
+    private fun awaitStep(step: String, condition: () -> Boolean) {
+        try {
+            ui.waitUntil(15000,condition)
+        } catch (timeout: ComposeTimeoutException) {
+            throw AssertionError("Timed out at $step",timeout)
+        }
+    }
+
     private fun await(text: String) {
-        ui.waitUntil(15000) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        awaitStep("show $text") { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun press(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
@@ -91,7 +99,7 @@ class StrategyFlowTest {
         val g = StrategyGoal("门店回访试点","确认合作意向",day,day+29,contact = person.id)
         try {
             ui.runOnIdle { journal.edit({ it.save(person) }) {} }
-            ui.waitUntil(15000) { journal.data?.book?.people?.size == 1 }
+            awaitStep("save contact") { !journal.writing && journal.data?.book?.people?.size == 1 }
             ui.runOnIdle { journal.saveDesk(journal.data!!,StrategyDesk(listOf(g))) }
             await("每日军师简报")
             snapshot("strategy-digest")
@@ -104,7 +112,14 @@ class StrategyFlowTest {
             press("记录实际结果")
             press("本次被拒")
             val field = "实际情况与经验（选填）"
-            ui.onNodeWithText(field).performScrollTo().performTextInput("不方便引荐")
+            // The recreation test covers keyboard input. Here set the complete response
+            // without moving the preview button under an opening software keyboard.
+            ui.onNodeWithText(field).performScrollTo().performTextReplacement("不方便引荐")
+            ui.onNodeWithText(field).assertTextContains("不方便引荐")
+            ui.runOnIdle {
+                assertEquals(Outcome.DECLINE,journal.feedbackDraft.value?.result)
+                assertEquals("不方便引荐",journal.feedbackDraft.value?.note)
+            }
             press("预览调整")
             await("核对计划变化")
             ui.onNodeWithText("不方便引荐").assertExists()
@@ -117,7 +132,10 @@ class StrategyFlowTest {
             snapshot("strategy-replan")
             assertEquals(person.id,vault.read().strategy.goals.single().contact)
             press("确认采纳")
-            ui.waitUntil(15000) { journal.data?.strategy?.goals?.singleOrNull()?.contact == "" }
+            awaitStep("persist independent plan") {
+                !journal.writing && journal.data?.strategy?.goals?.singleOrNull()?.contact == ""
+            }
+            await("目标详情")
             val saved = vault.read()
             val revised = saved.strategy.goals.single()
             assertTrue(person.id in revised.refused)
