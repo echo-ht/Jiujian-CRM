@@ -59,6 +59,18 @@ class LifecycleFlowTest {
         val day = LocalDate.now().toEpochDay()
         val g = StrategyGoal("门店回访试点","确认合作意向",day,day+29)
         val field = "实际情况与经验（选填）"
+        val note = "不方便引荐"
+        fun checkDraft(stage: String) {
+            assertSame("Journal changed at $stage",journal,ui.activity.journal)
+            ui.runOnIdle {
+                assertEquals("Draft changed at $stage",note,journal.feedbackDraft.value?.note)
+            }
+        }
+        fun checkEditor(stage: String) {
+            await(field)
+            checkDraft(stage)
+            ui.onNodeWithText(field).performScrollTo().assertIsDisplayed().assertTextContains(note)
+        }
         try {
             ui.runOnIdle { journal.saveDesk(journal.data!!,StrategyDesk(listOf(g))) }
             await("每日军师简报")
@@ -66,24 +78,29 @@ class LifecycleFlowTest {
             await("目标详情")
             press("记录实际结果")
             press("本次被拒")
-            ui.onNodeWithText(field).performScrollTo().performTextInput("不方便引荐")
+            ui.onNodeWithText(field).performScrollTo().performTextInput(note)
+            // Synchronize with Compose before destroying the Activity. Check the original
+            // draft and the rendered value independently at every transition.
+            checkEditor("before recreation")
             ui.activityRule.scenario.recreate()
-            await(field)
-            ui.onNodeWithText(field).assertTextContains("不方便引荐")
+            checkEditor("after recreation")
             press("预览调整")
             await("核对计划变化")
+            checkDraft("before preview recreation")
+            ui.onNodeWithText(note).assertExists()
             ui.activityRule.scenario.recreate()
             await("核对计划变化")
+            checkDraft("after preview recreation")
+            ui.onNodeWithText(note).assertExists()
             ui.onNodeWithContentDescription("返回").performClick()
-            await(field)
-            ui.onNodeWithText(field).assertTextContains("不方便引荐")
+            checkEditor("after returning from preview")
             assertTrue(vault.read().strategy.goals.single().history.isEmpty())
             press("预览调整")
             await("核对计划变化")
             press("确认采纳")
             ui.waitUntil(15000) { journal.data?.strategy?.goals?.singleOrNull()?.history?.size == 1 }
             ui.runOnIdle { assertNull(journal.feedbackDraft.value) }
-            assertEquals("不方便引荐",vault.read().strategy.goals.single().history.single().detail)
+            assertEquals(note,vault.read().strategy.goals.single().history.single().detail)
         } finally { vault.write(DeviceData()) }
     }
 }
