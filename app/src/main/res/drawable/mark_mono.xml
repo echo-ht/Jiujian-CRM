@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Setting sun and distant ridge -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M46,47 A14,14 0,1 1,73.5 51 Q64,55 57,51 Z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M25,52 Q34,45 45,50 L61,56 Q49,57 43,56 Q32,52 25,52 Z M65,56 Q76,54 82,48 L84,56 Q78,61 67,62 Q75,59 65,56 Z"/>
+    <!-- Two friends on a hill above the river -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M37,62 a3.8,3.8 0,1 0,7.6 0 a3.8,3.8 0,1 0,-7.6 0 M48,62 a3.8,3.8 0,1 0,7.6 0 a3.8,3.8 0,1 0,-7.6 0 M31,74 Q33,73 35,73 Q35,66.5 40.8,66.5 Q45,66.5 46.3,72 Q47,66.5 51.8,66.5 Q57,66.5 57.5,73 Q65,74 74,77 Q51,87 31,74 Z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M55,59 Q78,58 64,63 Q59,65 70,65 Q79,65 77,69 L65,73 Q72,69 66,68 Q52,66 61,62 Q66,60 55,59 Z"/>
+</vector>
