@@ -211,7 +211,7 @@ class SyncTest {
         server.enqueue(MockResponse().setBody(json))
         assertEquals("v1.0.0",latestRelease(transport))
         val request = server.takeRequest()
-        assertEquals("/repos/echo-ht/jiujian-android/releases/latest",request.path)
+        assertEquals("/repos/echo-ht/Jiujian-CRM/releases/latest",request.path)
         assertNull(request.getHeader("Authorization"))
         assertEquals(0L,request.bodySize)
         server.enqueue(MockResponse().setResponseCode(302).setHeader("Location",server.url("/elsewhere")))

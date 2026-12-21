@@ -7,8 +7,8 @@
 安装 JDK 17、Android SDK Platform 35 和 Build Tools 35.0.0。将 `ANDROID_HOME` 指向 SDK，或在本地 `local.properties` 中设置 `sdk.dir`。首次构建需要联网下载依赖。地图、农历和拼音索引已随源码提供，无需模型密钥、云存储或发布签名。
 
 ```sh
-git clone https://github.com/echo-ht/jiujian-android.git
-cd jiujian-android
+git clone https://github.com/echo-ht/Jiujian-CRM.git
+cd Jiujian-CRM
 ./gradlew testDebugUnitTest lintDebug
 ./gradlew installDebug
 ```

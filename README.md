@@ -66,8 +66,8 @@
 支持 **Android 8.0 及以上**。准备 JDK 17、Android SDK 35 和一台测试设备或模拟器，即可运行包含完整 AI 助手与谋士功能的调试版。使用在线 AI 时需自行配置模型服务。
 
 ```sh
-git clone https://github.com/echo-ht/jiujian-android.git
-cd jiujian-android
+git clone https://github.com/echo-ht/Jiujian-CRM.git
+cd Jiujian-CRM
 ./gradlew installDebug
 ```
 
@@ -80,7 +80,7 @@ Android Studio 用户可以直接打开项目，选择 app 模块和 debug 变�
 
 久见使用 Kotlin、Jetpack Compose 和 Material 3 开发，已进入长期维护阶段。当前优先处理数据可靠性、系统兼容性和日常使用中的问题。反馈问题时请使用虚构示例，勿上传含真实资料的截图、备份、日志或密钥。
 
-[应用源码](app/src/main/java/app/jiujian/) · [测试用例](app/src/test/java/app/jiujian/) · [持续集成](https://github.com/echo-ht/jiujian-android/actions/workflows/android.yml) · [第三方声明](docs/development.md#数据与组件来源)
+[应用源码](app/src/main/java/app/jiujian/) · [测试用例](app/src/test/java/app/jiujian/) · [持续集成](https://github.com/echo-ht/Jiujian-CRM/actions/workflows/android.yml) · [第三方声明](docs/development.md#数据与组件来源)
 
 ## 许可证与免责声明
 

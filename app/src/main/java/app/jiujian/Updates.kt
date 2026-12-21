@@ -14,7 +14,7 @@ import kotlinx.serialization.json.*
 import okhttp3.OkHttpClient
 import okhttp3.Request
 
-private const val repo = "echo-ht/jiujian-android"
+private const val repo = "echo-ht/Jiujian-CRM"
 private val stable = Regex("""v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)""")
 private fun parts(tag: String): List<Int> = requireNotNull(stable.matchEntire(tag)).groupValues.drop(1).map { it.toInt() }
 
