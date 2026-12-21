@@ -41,3 +41,10 @@ cd Jiujian-CRM
 - **拼音**　[生成脚本](../tools/pinyin.py)使用 ICU 70 的 Han-Latin 转写。保留 [ICU 授权声明](../app/src/main/resources/ICU-LICENSE.txt)。
 - **文字识别**　名片与聊天截图通过 Google ML Kit 中文模型在设备上识别。使用及分发前请查阅 [ML Kit 条款与隐私说明](https://developers.google.com/ml-kit/terms)。
 - **构建与运行依赖**　[Gradle](https://github.com/gradle/gradle/blob/v8.11.1/LICENSE)、[Kotlin](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt)、[AndroidX](https://source.android.com/docs/setup/about/licenses) 和 [OkHttp](https://github.com/square/okhttp/blob/master/LICENSE.txt) 等保留各自的许可。版本见[模块构建文件](../app/build.gradle.kts)。分发二进制前，运行 `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` 核对最终依赖与声明。项目的 MIT 许可证仅涵盖权利人有权许可的内容。
+
+## 维护正式版升级通道
+
+1. 每次发布都要在 [app/build.gradle.kts](../app/build.gradle.kts) 递增 `versionCode` 和三段式 `versionName`。不要用新仓库的 Actions 运行序号作为版本号。保留正式版应用 ID 和原签名，调试版继续使用独立 ID。
+2. 在 main 上手动运行 Android 工作流，勾选 release 和 emulator。核对提交号，等待构建、检查与设备测试通过。下载 unsigned-release 工件并验证校验文件。公开工作流不接触发布密钥。
+3. 在受控环境用原签名对该构建的未签名 APK 签名。发布前检查包名、版本、[签名指纹](guide.md#安装与迁移)和升级后的资料。正式附件只选用签名后的 `jiujian.apk` 和重新计算的 `SHA256SUMS`。
+4. 将版本标签（例如 `v2.2.3`）指向实际构建提交。核对附件后发布为最新正式版，匿名请求最新发布接口并重新下载、验证 APK。不得将调试包或未签名构建作为正式版发布。

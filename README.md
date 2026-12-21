@@ -8,7 +8,8 @@
 <p align="center">Android 个人关系管理 · 离线可用 · 无需注册</p>
 
 <p align="center">
-  <a href="#从源码运行"><strong>快速开始</strong></a>
+  <a href="https://github.com/echo-ht/Jiujian-CRM/releases/latest/download/jiujian.apk"><strong>下载正式版 APK</strong></a>
+  · <a href="#从源码运行">从源码运行</a>
   · <a href="docs/guide.md">使用手册</a>
   · <a href="docs/risks.md">免责声明</a>
   · <a href="docs/development.md">开发指南</a>
@@ -60,6 +61,12 @@
 - **外部服务**　AI 默认关闭。发送前可核对材料，确认后交给你配置的模型服务处理。聊天截图原图不会发给模型。文字识别使用的 [ML Kit](https://developers.google.com/ml-kit/terms) 会发送使用和性能指标，系统语音输入也可能联网。
 
 > **换机前请注意**　人脉备份不包含谋士目标和反馈。需要迁移时，请另做一次[谋士记忆同步](docs/guide.md#换机与同步谋士记忆)。底线和预算字段仅保存在本机，请自行留存。
+
+## 安装与覆盖升级
+
+在[正式发布页](https://github.com/echo-ht/Jiujian-CRM/releases/latest)下载 **jiujian.apk**。首次安装请核对来源和随附的 SHA256SUMS。已安装原签名 2.2.2 或更新正式版时，先[备份并验证](docs/guide.md#数据管理)，再打开更高版本的 APK 覆盖安装，无需卸载。应用内可通过「我的 → 检查更新」查询新版本。
+
+[2.2.3 更新说明](docs/releases/v2.2.3.md) · [签名校验与安装](docs/guide.md#安装与迁移)
 
 ## 从源码运行
 
