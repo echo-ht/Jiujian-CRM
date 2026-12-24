@@ -1,6 +1,6 @@
 # 开发指南
 
-[项目首页](../README.md) · [使用手册](guide.md) · [使用风险与免责声明](risks.md) · [持续集成](../.github/workflows/android.yml)
+[项目首页](../README.md) · [使用手册](guide.md) · [使用风险与免责声明](risks.md) · [参与维护](../CONTRIBUTING.md) · [持续集成](../.github/workflows/android.yml)
 
 ## 从源码运行
 
@@ -23,6 +23,10 @@ cd Jiujian-CRM
 - [设备测试](../app/src/androidTest/java/app/jiujian/)会改写和清空测试应用数据，读取剪贴板并操作系统界面。仅在单独的空白模拟器上执行 `./gradlew connectedDebugAndroidTest`。推荐 API 34、简体中文或英文系统、关闭动画，不安装微信或 QQ。
 - 提交和拉取请求运行无发布密钥的检查。维护者可以在 Actions 手动启动模拟器测试。请勿上传包含真实个人信息的截图、日志、备份、密钥或账号。
 - 修改更新逻辑时，验证匿名请求、无正式版、服务拒绝、重定向和无效附件。只有含已上传且非空的 `jiujian.apk` 的正式版本才会被识别。衍生版本请在 [Updates.kt](../app/src/main/java/app/jiujian/Updates.kt) 配置自己的更新来源，并同步修改测试。
+
+## 依赖维护
+
+[Dependabot 配置](../.github/dependabot.yml)每月检查 Gradle 依赖的补丁版本和 GitHub Actions 的次版本、补丁版本。两类常规更新各合并为一组，每类最多保留一个待处理的版本更新 PR。审核时请核对上游变更和 Android 检查结果，确认工作流仍固定到完整提交哈希。涉及设备行为的改动需在模拟器上复测。合并不会自动发布 APK。
 
 ## 代码入口
 
