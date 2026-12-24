@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全漏洞
+    url: https://github.com/echo-ht/Jiujian-CRM/security/advisories/new
+    about: 涉及资料泄露、应用锁绕过或凭据暴露时，请通过此入口私下告知维护者。
+  - name: 查看使用手册
+    url: https://github.com/echo-ht/Jiujian-CRM/blob/main/docs/guide.md
+    about: 查阅安装升级、备份恢复、同步冲突、隐私和 AI 配置说明。

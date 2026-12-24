@@ -1,0 +1,42 @@
+name: 使用异常或系统兼容性问题
+description: 安装、提醒、资料保存、同步或界面行为与预期不符
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容会公开。** 请用虚构联系人描述问题，勿上传原始日志、备份、密钥、聊天记录或含个人资料的截图。
+        怀疑资料泄露或隐私保护失效时，请改用[私密报告](https://github.com/echo-ht/Jiujian-CRM/security/advisories/new)。
+        遇到资料异常时请保留现场，无需卸载、清除数据或再次同步来复现。
+  - type: input
+    id: version
+    attributes:
+      label: 久见版本与安装方式
+      placeholder: 例如 2.2.3，GitHub 正式版，从 2.2.2 覆盖升级
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号与系统版本
+      placeholder: 例如 Pixel 6，Android 14。请勿填写设备序列号
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 出现问题前做了什么？
+      description: 按顺序写出页面和操作。偶发问题可以注明出现频率。
+      placeholder: |
+        1. 在测试设备上新建联系人「小林」
+        2. 给小林选择一张竖拍的头像
+        3. 保存并重新打开档案
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 你期望看到什么？实际发生了什么？
+      placeholder: 例如相册中照片正向显示，保存后头像向左转了 90 度。
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: 文档纠错或使用疑问
+description: 找不到操作入口、说明与实际界面不符，或链接失效
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        你可以先查阅[使用手册](https://github.com/echo-ht/Jiujian-CRM/blob/main/docs/guide.md)。
+        此处公开可见，请勿粘贴个人资料、私有链接或凭据。
+  - type: input
+    id: location
+    attributes:
+      label: 在哪一步遇到了困难？
+      placeholder: 例如使用手册中的「安装与迁移」，久见 2.2.3
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 你想完成什么？哪段说明需要补充或修正？
+      placeholder: 例如换机后要同时恢复联系人和谋士目标，不清楚要分别做哪些操作。
+    validations:
+      required: true

@@ -12,7 +12,12 @@
   · <a href="#从源码运行">从源码运行</a>
   · <a href="docs/guide.md">使用手册</a>
   · <a href="docs/risks.md">免责声明</a>
-  · <a href="docs/development.md">开发指南</a>
+  · <a href="https://github.com/echo-ht/Jiujian-CRM/issues/new/choose">反馈问题</a>
+  · <a href="CONTRIBUTING.md">参与维护</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/echo-ht/Jiujian-CRM/actions/workflows/android.yml"><img src="https://github.com/echo-ht/Jiujian-CRM/actions/workflows/android.yml/badge.svg?branch=main&amp;event=push" alt="Android 主分支构建与测试状态"></a>
 </p>
 
 | 今日提醒 | 联系速览 | 关系图谱 |
@@ -85,7 +90,11 @@ Android Studio 用户可以直接打开项目，选择 app 模块和 debug 变�
 
 ## 项目与维护
 
-久见使用 Kotlin、Jetpack Compose 和 Material 3 开发，已进入长期维护阶段。当前优先处理数据可靠性、系统兼容性和日常使用中的问题。反馈问题时请使用虚构示例，勿上传含真实资料的截图、备份、日志或密钥。
+久见使用 Kotlin、Jetpack Compose 和 Material 3 开发，已进入长期维护阶段。当前优先处理数据可靠性、系统兼容性和日常使用中的问题。
+
+- **遇到使用异常**　[报告问题](https://github.com/echo-ht/Jiujian-CRM/issues/new?template=bug_report.yml)，请用虚构联系人描述复现步骤。涉及隐私泄露或漏洞时，请[私密报告](SECURITY.md)。
+- **想帮忙验证**　从[首次体验、头像和多人互动](CONTRIBUTING.md#第一次参与)中任选一项，或[指出手册中不清楚的地方](https://github.com/echo-ht/Jiujian-CRM/issues/new?template=docs.yml)。
+- **准备修复代码**　查看[开发指南](docs/development.md)和[提交说明](CONTRIBUTING.md#提交修改)。
 
 [应用源码](app/src/main/java/app/jiujian/) · [测试用例](app/src/test/java/app/jiujian/) · [持续集成](https://github.com/echo-ht/Jiujian-CRM/actions/workflows/android.yml) · [第三方声明](docs/development.md#数据与组件来源)
 
