@@ -111,14 +111,31 @@ class RelationshipFlowTest {
             press("动态人物档案")
             await("查看原文并整理")
             press("查看原文并整理")
-            ui.onNodeWithText("动态描述").performTextReplacement("已确认在筹备深圳分公司")
-            ui.activityRule.scenario.recreate()
-            await("核对人物动态")
-            ui.onNodeWithText("动态描述").assertTextContains("已确认在筹备深圳分公司")
+            val field = "动态描述"
+            val confirmed = "已确认在筹备深圳分公司"
+            fun checkEditor(expected: String, stage: String) {
+                await("核对人物动态")
+                assertSame("Journal changed $stage",journal,ui.activity.journal)
+                ui.runOnIdle {
+                    assertEquals("Draft changed $stage",expected,journal.dossierDraft?.editing?.value?.text)
+                }
+                ui.onNodeWithText(field).performScrollTo().assertIsDisplayed().assertTextContains(expected)
+            }
+            // Let Compose apply each edit before destroying the Activity. Edit again after
+            // recreation to catch stale callbacks that still update the original editor.
+            for (note in listOf("待核实深圳分公司计划",confirmed)) {
+                ui.onNodeWithText(field).performScrollTo().performTextReplacement(note)
+                checkEditor(note,"before recreation")
+                ui.activityRule.scenario.recreate()
+                checkEditor(note,"after recreation")
+                assertTrue(vault.read().strategy.wisdom.facts.isEmpty())
+            }
             press("我已核实，保存为已确认")
             await("已确认")
             capture("dossier")
-            assertEquals(FactState.CONFIRMED,vault.read().strategy.wisdom.facts.single().state)
+            val fact = vault.read().strategy.wisdom.facts.single()
+            assertEquals(FactState.CONFIRMED,fact.state)
+            assertEquals(confirmed,fact.text)
             press("核对与修改")
             press("标记为已过期")
             await("已过期")
