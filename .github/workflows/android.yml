@@ -9,6 +9,10 @@ on:
         type: boolean
         default: false
         description: Build an unsigned release candidate from main for external signing
+      upgrade_from:
+        description: Previous release tag or full commit SHA to test upgrades on main (optional)
+        type: string
+        default: ''
       emulator:
         type: boolean
         default: true
@@ -39,13 +43,14 @@ jobs:
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug compileDebugAndroidTestKotlin
 
   release:
-    if: github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && (inputs.release || inputs.upgrade_from != '') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
@@ -57,7 +62,39 @@ jobs:
           cd app/build/outputs/apk/release
           test -s app-release-unsigned.apk
           sha256sum app-release-unsigned.apk > UNSIGNED-SHA256SUMS
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      - name: Build previous release from main history
+        if: inputs.upgrade_from != ''
+        env:
+          BASE: ${{ inputs.upgrade_from }}
+        run: |
+          set -euo pipefail
+          if [[ "$BASE" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            BASE="refs/tags/$BASE"
+          elif [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Expected a release tag or a full commit SHA" >&2
+            exit 1
+          fi
+          git merge-base --is-ancestor "$BASE" HEAD
+          git worktree add --detach "$RUNNER_TEMP/baseline" "$BASE"
+          (cd "$RUNNER_TEMP/baseline" && ./gradlew assembleRelease)
+          bash tools/prepare_upgrade.sh
+      - name: Enable KVM
+        if: inputs.upgrade_from != ''
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Check upgrade and cold start on Android 8
+        if: inputs.upgrade_from != ''
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 26
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: python3 tools/upgrade_test.py
+      - if: inputs.release
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: unsigned-release
           retention-days: 3

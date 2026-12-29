@@ -49,6 +49,14 @@ cd Jiujian-CRM
 ## 维护正式版升级通道
 
 1. 每次发布都要在 [app/build.gradle.kts](../app/build.gradle.kts) 递增 `versionCode` 和三段式 `versionName`。不要用新仓库的 Actions 运行序号作为版本号。保留正式版应用 ID 和原签名，调试版继续使用独立 ID。
-2. 在 main 上手动运行 Android 工作流，勾选 release 和 emulator。核对提交号，等待构建、检查与设备测试通过。下载 unsigned-release 工件并验证校验文件。公开工作流不接触发布密钥。
+2. 在 main 上手动运行 [Android 工作流](https://github.com/echo-ht/Jiujian-CRM/actions/workflows/android.yml)，勾选 `release` 和 `emulator`，在 `upgrade_from` 填写上一正式版标签（如 `v2.2.3`）。核对提交号，等待构建、检查与设备测试通过。下载 unsigned-release 工件并验证校验文件。公开工作流不接触发布密钥。
 3. 在受控环境用原签名对该构建的未签名 APK 签名。发布前检查包名、版本、[签名指纹](guide.md#安装与迁移)和升级后的资料。正式附件只选用签名后的 `jiujian.apk` 和重新计算的 `SHA256SUMS`。
 4. 将版本标签（例如 `v2.2.3`）指向实际构建提交。核对附件后发布为最新正式版，匿名请求最新发布接口并重新下载、验证 APK。不得将调试包或未签名构建作为正式版发布。
+
+## 覆盖升级回归测试
+
+只想复测升级时，在 main 的手动工作流中填写 `upgrade_from`，取消勾选 `release` 就不会上传构建产物。留空 `upgrade_from` 会跳过升级测试。`emulator` 单独控制 Android 14 调试版测试。
+
+- 旧版本必须来自 main 的提交历史。可填三段式版本标签，或没有标签时填完整的 40 位提交哈希。工作流从源码分别构建两个 release 版本。[准备脚本](../tools/prepare_upgrade.sh)会检查应用 ID、版本名和版本号，再用同一把临时密钥签署两个副本。
+- [设备测试](../tools/upgrade_test.py)在空白 Android 8 模拟器上安装旧版，创建虚构联系人 Mira 并记录一次通话。随后覆盖安装新版，检查联系人和通话记录，再强制停止、冷启动并复查。
+- 临时密钥仅用于这次测试。发布前仍须核对正式 APK 与上一正式版的签名证书，确认下载附件的校验值。测试范围不含所有历史数据格式、附件恢复和厂商定制系统。
