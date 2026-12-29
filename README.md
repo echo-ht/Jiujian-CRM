@@ -71,7 +71,7 @@
 
 在[正式发布页](https://github.com/echo-ht/Jiujian-CRM/releases/latest)下载 **jiujian.apk**。首次安装请核对来源和随附的 SHA256SUMS。已安装原签名 2.2.2 或更新正式版时，先[备份并验证](docs/guide.md#数据管理)，再打开更高版本的 APK 覆盖安装，无需卸载。应用内可通过「我的 → 检查更新」查询新版本。
 
-[2.2.3 更新说明](docs/releases/v2.2.3.md) · [签名校验与安装](docs/guide.md#安装与迁移) · [升级遇到问题](docs/guide.md#安装和升级排查)
+[2.2.4 更新说明](docs/releases/v2.2.4.md) · [签名校验与安装](docs/guide.md#安装与迁移) · [升级遇到问题](docs/guide.md#安装和升级排查)
 
 ## 从源码运行
 
